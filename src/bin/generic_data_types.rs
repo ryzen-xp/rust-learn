@@ -13,15 +13,14 @@ fn main() {
     assert_eq!(*largest(&list3), "this");
     println!("PASS");
 
-    let interger  =  Point {
-        x :  3 , y : 5
-    };
+    let interger = Point { x: 3, y: 5 };
 
-    let  float = Point {
-        x : 4.2 , y : 2.22
-    };
+    let float = Point { x: 4.2, y: 2.22 };
 
-    println!("THis is interger :  {:?} , and this  is float : {:?}" , interger , float);
+    println!(
+        "THis is interger :  {:?} , and this  is float : {:?}",
+        interger, float
+    );
 }
 
 // Note :  this  fn is only works fo r i32  type list   so   follow this same  rule so we have to create  many fn for  diffresnt types.  so this  is a bad  idea in rust, rust gives a feature of to decleare genrice type fn  taht support all  dataypes
@@ -50,19 +49,16 @@ fn largest<T: PartialOrd>(list: &[T]) -> &T {
     largest
 }
 
-
-//  Generic in Struct Definitions 
+//  Generic in Struct Definitions
 #[derive(Debug)]
 struct Point<T> {
-    x : T , 
-    y  : T
+    x: T,
+    y: T,
 }
 
-// Let supposed  if  we have  struct diffrent datatypes of values  then like  x  is float or i32 or  i64  and same as y then 
+// Let supposed  if  we have  struct diffrent datatypes of values  then like  x  is float or i32 or  i64  and same as y then
 
-struct  Point2<T , U>  {
-    x : T , 
-    y : U 
+struct Point2<T, U> {
+    x: T,
+    y: U,
 }
-
-

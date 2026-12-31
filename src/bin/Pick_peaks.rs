@@ -1,10 +1,9 @@
-// Topic: Pick_peaks 
+// Topic: Pick_peaks
 // Run with:  cargo run --bin Pick_peaks
 
 fn main() {
     println!("Hello World : cargo run --bin Pick_peaks");
 }
-
 
 // For example, the array arr = [0, 1, 2, 5, 1, 0] has a peak at position 3 with a value of 5 (since arr[3] equals 5).
 
@@ -29,15 +28,13 @@ pub fn pick_peaks(nums: &[i32]) -> (Vec<usize>, Vec<i32>) {
 }
 
 #[cfg(test)]
-mod  test {
+mod test {
     use crate::pick_peaks;
 
-
     #[test]
-    fn test_pick_peaks(){
-        let  a = vec![0,1,2,3,4,2,3,5];
+    fn test_pick_peaks() {
+        let a = vec![0, 1, 2, 3, 4, 2, 3, 5];
 
-        assert_eq!(pick_peaks(&a) , (vec![4 as usize] , vec![4 as i32]) );
+        assert_eq!(pick_peaks(&a), (vec![4 as usize], vec![4 as i32]));
     }
-
 }
