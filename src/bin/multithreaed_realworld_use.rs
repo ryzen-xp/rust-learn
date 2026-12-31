@@ -1,53 +1,48 @@
 // Topic: multithreaed_realworld_use
 // Run with:  cargo run --bin multithreaed_realworld_use
 
-
 // Goal. Split a large vector of integers into chunks, compute the sum of each chunk on a separate thread, and combine the results.
 
-use std::thread;
+use std::{
+    thread,
+    time::{Duration, Instant},
+};
 
 fn main() {
     println!("Hello World : cargo run --bin multithreaed_realworld_use");
 
-    let v = vec![1,2,3,4,34543,5,234,3,3,7658,3,3,34543,3,3,3,346543,3,3,3,3,34534,3,3,3,5,5,6,546,34543,654,7,86,56,2456,456,98760,6,6,4536,45,6345,6,456,543,63456,456,4356,4,6,456,543,6,46,4536,543,6,5436,546,54,6,546,5436,45,6,4536,4,645,6,546,456,45,6,3546,46,54];
+    let v = vec![1; 10_00_000];
 
-
+    let chunk_size = 100;
+    let (sum, time) = parallel_sum_vec(&v, &chunk_size);
+    println!("sum = {}  time = {:?}", sum, time);
 }
 
-
-
-
-fn parallel_sum_vec<'a>( data : &'a Vec<i32> , threads : &'a usize)->i32 {
+fn parallel_sum_vec(data: &Vec<i32>, threads: &usize) -> (i32, Duration) {
+    let start = Instant::now();
 
     let mut handlers = vec![];
-    let mut sum  = 0 ;
-    
-    for  i in data.chunks(*threads){
-         
+    let mut sum = 0;
+
+    for chunk in data.chunks(*threads) {
+        let chunk = chunk.to_vec();
+
         let handle = thread::spawn(move || {
-               let mut chunk_sum  = 0; 
+            let mut chunk_sum = 0;
 
-               for a in i {
-                 chunk_sum += *a;
-               }
+            for value in &chunk {
+                chunk_sum += *value;
+            }
 
-               chunk_sum
+            chunk_sum
+        });
 
-         });
-
-
-               handlers.push(handle);   
-
-
-
+        handlers.push(handle);
     }
 
-    for  handle in handlers {
-
-       sum += handle.join().unwrap();
+    for handle in handlers {
+        sum += handle.join().unwrap();
     }
-    
-    
-    sum
+
+    (sum, start.elapsed())
 }
-

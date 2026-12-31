@@ -16,7 +16,7 @@ fn main() {
             let mut num = m.lock().unwrap();
 
             *num += 1;
-        }); 
+        });
 
         handles.push(handle);
     }
